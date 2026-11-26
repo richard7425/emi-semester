@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Semester in English: An EMI Story</title>
+<style>
+  :root {
+    --paper: #F3F0EB; --card: #FFFFFF; --ink: #3F3C37; --soft: #6E6A63; --line: #DDD7CE;
+    --maroon: #7A2E3A; --maroon-soft: #F4E9EA; --good: #2F6B4F; --good-soft: #E7F1EC;
+    --mid: #8A6A1F; --mid-soft: #F6EFDD; --blue: #2F4F6F;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Arial, "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 18px 16px 48px; }
+  header.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+  .course { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  .week { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    background: #E8E2D8; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 6px 0 12px; }
+  h2 { font-size: 21px; line-height: 1.3; margin: 0 0 10px; }
+  p { font-size: 17px; line-height: 1.55; margin: 0 0 12px; }
+  .zh { color: var(--soft); font-size: 15px; }
+  .meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .meter { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; }
+  .meter .label { display: flex; justify-content: space-between; font-size: 12px; color: var(--soft); margin-bottom: 5px; }
+  .meter .label b { color: var(--ink); }
+  .bar { height: 7px; background: #EEE9E1; border-radius: 4px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 40%; transition: width .45s ease; }
+  .bar.c > span { background: var(--blue); }
+  .bar.e > span { background: var(--good); }
+  .bar.v > span { background: var(--maroon); }
+  .progress { height: 4px; background: #E4DED4; border-radius: 2px; margin-bottom: 14px; overflow: hidden; }
+  .progress > span { display: block; height: 100%; background: var(--ink); transition: width .4s ease; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .who { font-size: 13px; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .quote { border-left: 3px solid var(--line); padding-left: 12px; font-style: italic; }
+  .choices { display: grid; gap: 10px; margin-top: 14px; }
+  button { font: inherit; }
+  button.choice { text-align: left; font-size: 16px; line-height: 1.45; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; cursor: pointer; }
+  @media (hover: hover) { button.choice:hover { border-color: var(--ink); background: #EFEAE2; } }
+  button.choice .key { font-weight: 700; margin-right: 6px; }
+  button.choice:disabled { cursor: default; opacity: .45; }
+  button.choice.picked { opacity: 1; border-color: var(--ink); background: #EFEAE2; }
+  .result { border-left: 4px solid var(--mid); background: var(--mid-soft); padding: 12px 14px; border-radius: 0 6px 6px 0; margin-top: 14px; }
+  .result p:last-child { margin-bottom: 0; }
+  .delta { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  .chip { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+  .chip.up { color: var(--good); } .chip.down { color: var(--maroon); } .chip.same { color: var(--soft); }
+  .why { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d9cfb8; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: #fff; background: var(--ink); padding: 2px 7px; border-radius: 3px; margin-bottom: 6px; }
+  .tag.EMI { background: var(--blue); } .tag.CLIL { background: var(--good); }
+  .tag.TRADE { background: var(--mid); } .tag.RESEARCH { background: var(--maroon); }
+  .btn { display: inline-block; margin-top: 14px; background: var(--ink); color: #fff; border: 0; border-radius: 6px;
+    padding: 12px 18px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .ending-name { font-size: 26px; font-weight: 800; margin: 4px 0 2px; }
+  .final-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .final-grid div { background: var(--paper); border-radius: 6px; padding: 10px; text-align: center; }
+  .final-grid b { display: block; font-size: 26px; }
+  .final-grid span { font-size: 12px; color: var(--soft); }
+  .talk { background: var(--maroon-soft); border-radius: 6px; padding: 12px 14px; margin-top: 12px; }
+  .talk p { margin-bottom: 6px; }
+  .small { font-size: 14px; color: var(--soft); }
+  ul.log { padding-left: 18px; margin: 6px 0 0; } ul.log li { font-size: 14px; line-height: 1.5; color: var(--soft); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="course">World Englishes and Cultures · Unit 12</span>
+    <span class="week" id="weekChip">EMI</span>
+  </header>
+  <div id="meterBox" class="hidden">
+    <div class="meters">
+      <div class="meter"><div class="label"><span>Content 學科</span><b id="mc">40</b></div><div class="bar c"><span id="bc"></span></div></div>
+      <div class="meter"><div class="label"><span>English 英文</span><b id="me">40</b></div><div class="bar e"><span id="be"></span></div></div>
+      <div class="meter"><div class="label"><span>Voice 發言</span><b id="mv">40</b></div><div class="bar v"><span id="bv"></span></div></div>
+    </div>
+    <div class="progress"><span id="prog" style="width:0"></span></div>
+  </div>
+  <main id="app"></main>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------------------------
+// Story. c = Content (how much thermodynamics you understand), e = English, v = Voice (asking,
+// speaking up). There is no single best answer: almost every choice wins one thing and loses another.
+// ---------------------------------------------------------------------------------------------
+const SCENES = [
+  {
+    week: 'Week 1',
+    title: 'The first lecture',
+    text: `You are a first-year student at a university in Taipei. Your department says you must take <b>Thermodynamics</b> (熱力學) in English. Professor Lin is Taiwanese, but he teaches every class in English.`,
+    quote: `"Heat flows from a hotter body to a colder one until thermal equilibrium is reached."`,
+    after: `He speaks fast. You understand about 60%. You do not know the word <i>equilibrium</i>. What do you do?`,
+    choices: [
+      { t: `Raise your hand: "Sorry, what does equilibrium mean?"`, c: 5, e: 5, v: 10,
+        r: `Professor Lin smiles: "Good question. It means the same temperature." Three other students write it down. They did not know either.`,
+        tag: 'RESEARCH', why: `In a study of physics students in Sweden, students asked <b>fewer questions</b> when the lecture was in English. Asking is hard, but one question often helps the whole room.` },
+      { t: `Look it up on your phone in Chinese (平衡) and keep listening.`, c: 5, e: 0, v: 0,
+        r: `You find 平衡 and you follow the rest of the lecture. The English word stays on your phone, not in your head.`,
+        tag: 'EMI', why: `This is normal in <b>EMI</b> (English-Medium Instruction, 全英語授課): the subject is taught in English, but students quietly use Mandarin to understand it. Content is saved; English does not grow much.` },
+      { t: `Do nothing. It will probably be on the slides.`, c: -5, e: 0, v: -5,
+        r: `It is not on the slides. By the end of class you have missed two more key ideas.`,
+        tag: 'TRADE', why: `This is the <b>content-language trade-off</b> (內容與語言的取捨) at its quietest: nobody sees you fall behind, so nobody helps.` },
+    ]
+  },
+  {
+    week: 'Week 3',
+    title: 'Sixty slides',
+    text: `The lecture slides are 60 pages of English. The midterm is in five weeks. How do you study?`,
+    choices: [
+      { t: `Read the English slides slowly and keep a word list.`, c: 0, e: 10, v: 0,
+        r: `It takes twice as long, but by Week 5 you can read the slides without stopping.`,
+        tag: 'RESEARCH', why: `Your English grows, but you pay in <b>time</b>. In one study, a lecturer needed 22% more time to teach the same content in English. Studying in English often takes longer, too.` },
+      { t: `Find the Chinese textbook in the library and study from that.`, c: 10, e: 0, v: 0,
+        r: `The Chinese book is clear. You understand the ideas well. You still cannot say them in English.`,
+        tag: 'RESEARCH', why: `A review of 83 studies (Macaro et al., 2018) found no clear proof that EMI makes students' English better. One reason: students find ways to learn the content without English.` },
+      { t: `Put every slide into AI translation.`, c: 5, e: -5, v: 0,
+        r: `Fast and easy. But after three weeks you have stopped reading English at all, and some translations are wrong.`,
+        tag: 'TRADE', why: `You saved time, but the course is now in English <b>only on paper</b>.` },
+    ]
+  },
+  {
+    week: 'Week 5',
+    title: 'Group discussion',
+    text: `In class: "Explain in your group why a fridge needs energy." Your group has three Taiwanese students and Lena, an exchange student from Germany. Lena does not speak Mandarin.`,
+    choices: [
+      { t: `Discuss in Mandarin, then one person reports in English.`, c: 10, e: 0, v: -5,
+        r: `Your group finds a great answer in five minutes. Lena sits quietly and looks at her phone.`,
+        tag: 'EMI', why: `Universities often say EMI is for <b>international students</b>. When the group switches to Mandarin, the content gets deeper, but the international student is left out.` },
+      { t: `Everyone uses simple English, slowly.`, c: -5, e: 10, v: 10,
+        r: `It is slow and the answer is simple. But Lena adds a good example, and you all speak.`,
+        tag: 'TRADE', why: `This is what you felt in <b>Switch the Medium</b>: in English you give fewer details and examples. You gain English and voice; you lose some depth.` },
+      { t: `Stay quiet. Let the student with the best English talk.`, c: 0, e: 0, v: -10,
+        r: `Your group sounds good. You did not say one word.`,
+        tag: 'TRADE', why: `In English-medium group work, the strongest English speaker often does most of the talking. The rest become an audience.` },
+    ]
+  },
+  {
+    week: 'Week 6',
+    title: '"Any questions?"',
+    text: `Professor Lin finishes the lecture on heat engines (熱機) and asks, "Any questions?" Silence. You have a question.`,
+    choices: [
+      { t: `Ask it in English, even if your grammar is not perfect.`, c: 5, e: 5, v: 10,
+        r: `Your sentence is a little broken. He understands, answers, and says, "Thank you. Others were wondering too."`,
+        tag: 'RESEARCH', why: `Students in English lectures ask fewer questions, so a teacher often <b>cannot see</b> who is lost. Your question gave him information.` },
+      { t: `Go to the front after class and ask in Mandarin.`, c: 10, e: 0, v: 0,
+        r: `He explains in Mandarin in two minutes. You understand perfectly. Nobody else heard the answer.`,
+        tag: 'EMI', why: `Many EMI teachers allow this. It works for content, but the question disappears from the English classroom.` },
+      { t: `Post it on the course forum in English, with no name.`, c: 5, e: 5, v: 0,
+        r: `Two days later he answers online. Eight classmates click "helpful".`,
+        tag: 'TRADE', why: `Writing is safer than speaking. Content and English both grow a little; your voice in class does not.` },
+    ]
+  },
+  {
+    week: 'Week 8',
+    title: 'Midterm results',
+    text: `The class average is 15 points lower than last year's Mandarin class. Professor Lin asks you, as class representative, "What should I change?"`,
+    choices: [
+      { t: `"Please give us a key-word list and one everyday example in each lecture."`, c: 10, e: 10, v: 5,
+        r: `From Week 9, each lecture starts with five key words and a simple meaning. Everyone's notes get better.`,
+        tag: 'CLIL', why: `Now the course has <b>language goals</b> too, not only content. That is <b>CLIL</b> (Content and Language Integrated Learning, 內容與語言整合學習).` },
+      { t: `"Please switch to Mandarin when we look confused."`, c: 10, e: -5, v: 0,
+        r: `He switches more and more. By Week 12, half of each lecture is in Mandarin.`,
+        tag: 'EMI', why: `Practical, and the content is saved. But switching to Mandarin is not teaching English, so this is still <b>EMI, not CLIL</b>.` },
+      { t: `"Nothing. We just need to work harder."`, c: -5, e: 0, v: -5,
+        r: `Nothing changes. The final exam average is lower again.`,
+        tag: 'TRADE', why: `The cost of EMI is not only about effort. When the language is too hard, working harder does not fix it.` },
+    ]
+  },
+  {
+    week: 'Week 10',
+    title: 'A study partner',
+    text: `Lena asks: "Do you want to study together every Tuesday? Two hours, in English."`,
+    choices: [
+      { t: `"Yes, every week."`, c: -5, e: 15, v: 10,
+        r: `It is tiring at first. By Week 14 you explain entropy to Lena, and she explains it back to you.`,
+        tag: 'TRADE', why: `Real conversation grows your English much more than listening to lectures. It costs time you could use for problem sets.` },
+      { t: `"Yes, but only before exams."`, c: 5, e: 5, v: 5,
+        r: `You meet three times. It helps, a little.`,
+        tag: 'TRADE', why: `A middle choice: a little of everything.` },
+      { t: `"Sorry, I study faster alone, in Mandarin."`, c: 10, e: -5, v: -5,
+        r: `Your problem sets are excellent. Lena finds another partner.`,
+        tag: 'RESEARCH', why: `This may be one reason research (Macaro et al., 2018) cannot show that EMI improves English: many students protect their grades by studying in their first language.` },
+    ]
+  },
+  {
+    week: 'Week 13',
+    title: 'The final presentation',
+    text: `Each group presents a heat engine for five minutes, in English.`,
+    choices: [
+      { t: `Write a full script and read it.`, c: 5, e: 5, v: -5,
+        r: `Every sentence is correct. Nobody in the audience looks up, and when someone asks a question, you freeze.`,
+        tag: 'TRADE', why: `Reading is safe, but it is not speaking. Your English is on paper, not in your mouth.` },
+      { t: `Use key words on cue cards and practice three times.`, c: 0, e: 10, v: 10,
+        r: `You make two small mistakes, but you look at the audience. You answer a question.`,
+        tag: 'TRADE', why: `Speaking from key words is harder before the talk and easier during it.` },
+      { t: `Let the best English speaker present. You make the slides.`, c: 5, e: 0, v: -10,
+        r: `The slides are beautiful. You did not speak.`,
+        tag: 'TRADE', why: `Group work in EMI often divides like this. The student who speaks gets the English practice; the others get very little.` },
+    ]
+  },
+];
+
+const ENDINGS = {
+  clil: { name: 'The Double Winner', zh: '雙贏派',
+    text: `You learned thermodynamics <b>and</b> your English grew. You asked, you spoke, and you pushed the course toward CLIL. This is what EMI promises. It took a lot of time and courage.` },
+  silent: { name: 'The Silent Survivor', zh: '沉默生存者',
+    text: `You passed, but you almost never spoke. Nobody could see what you did not understand. This is the most common hidden cost of EMI.` },
+  translator: { name: 'The Translator', zh: '翻譯派',
+    text: `You learned the content well, mostly through Mandarin. Your English hardly changed. This may be one reason research cannot show that EMI improves English.` },
+  risk: { name: 'The Risk-Taker', zh: '冒險派',
+    text: `Your English and your voice grew a lot. The cost: you understand less thermodynamics than you could have. This is the content-language trade-off.` },
+  middle: { name: 'The Middle Path', zh: '中間路線',
+    text: `A little of everything: some content, some English, some voice. No big losses, no big wins.` },
+};
+
+// ---------------------------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const S = { c: 40, e: 40, v: 40, i: 0, log: [] };
+const clamp = x => Math.max(0, Math.min(100, x));
+const app = $('app');
+
+function setMeters() {
+  for (const k of ['c', 'e', 'v']) { $('m' + k).textContent = S[k]; $('b' + k).style.width = S[k] + '%'; }
+  $('prog').style.width = (100 * S.i / SCENES.length) + '%';
+}
+
+function intro() {
+  $('weekChip').textContent = 'EMI';
+  app.innerHTML = `
+    <div class="card">
+      <h1>One Semester in English</h1>
+      <p class="zh">全英語授課的一學期</p>
+      <p>You are a first-year student. You must take <b>Thermodynamics</b> in English. Seven moments from the semester. In each one, choose what <b>you</b> would really do.</p>
+      <p>Watch three things:</p>
+      <p><b style="color:var(--blue)">Content</b> (學科): how much thermodynamics you understand.<br>
+         <b style="color:var(--good)">English</b> (英文): how much your English grows.<br>
+         <b style="color:var(--maroon)">Voice</b> (發言): how much you ask and speak in class.</p>
+      <p class="small">There is no perfect answer. Most choices win one thing and lose another. That is the point.</p>
+      <button class="btn" id="go">Start the semester</button>
+    </div>`;
+  $('go').onclick = () => { $('meterBox').classList.remove('hidden'); setMeters(); scene(); };
+}
+
+function scene() {
+  const sc = SCENES[S.i];
+  $('weekChip').textContent = sc.week + ' of 16';
+  setMeters();
+  app.innerHTML = `
+    <div class="card">
+      <div class="who">${sc.week}</div>
+      <h2>${sc.title}</h2>
+      <p>${sc.text}</p>
+      ${sc.quote ? `<p class="quote">${sc.quote}</p>` : ''}
+      ${sc.after ? `<p>${sc.after}</p>` : ''}
+      <div class="choices">${shuffle(sc.choices.map((ch, k) => k)).map((k, pos) =>
+        `<button class="choice" data-k="${k}" data-pos="${pos}"><span class="key">${'ABC'[pos]}.</span>${sc.choices[k].t}</button>`).join('')}</div>
+      <div id="res"></div>
+    </div>`;
+  app.querySelectorAll('button.choice').forEach(b => b.onclick = () => pick(+b.dataset.k, +b.dataset.pos));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function chip(label, d) {
+  const cls = d > 0 ? 'up' : d < 0 ? 'down' : 'same';
+  return `<span class="chip ${cls}">${label} ${d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '±0'}</span>`;
+}
+
+function pick(k, pos) {
+  const sc = SCENES[S.i], ch = sc.choices[k];
+  app.querySelectorAll('button.choice').forEach(b => { b.disabled = true; if (+b.dataset.k === k) b.classList.add('picked'); });
+  S.c = clamp(S.c + ch.c); S.e = clamp(S.e + ch.e); S.v = clamp(S.v + ch.v);
+  S.log.push({ week: sc.week, title: sc.title, letter: 'ABC'[pos], t: ch.t });
+  S.i++; setMeters();
+  const tagName = { EMI: 'EMI', CLIL: 'CLIL', TRADE: 'Trade-off', RESEARCH: 'Research' }[ch.tag];
+  $('res').innerHTML = `
+    <div class="result">
+      <div class="delta">${chip('Content', ch.c)}${chip('English', ch.e)}${chip('Voice', ch.v)}</div>
+      <p>${ch.r}</p>
+      <div class="why"><span class="tag ${ch.tag}">${tagName}</span><p>${ch.why}</p></div>
+    </div>
+    <button class="btn" id="next">${S.i < SCENES.length ? 'Next' : 'End of semester'}</button>`;
+  $('next').onclick = () => S.i < SCENES.length ? scene() : survey();
+  $('res').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function survey() {
+  $('weekChip').textContent = 'Week 16 of 16';
+  app.innerHTML = `
+    <div class="card">
+      <div class="who">Week 16</div>
+      <h2>The university survey</h2>
+      <p>The semester is over. The university asks every student one question:</p>
+      <p class="quote">"Should this university teach more of its courses in English?"</p>
+      <p>Answer as the student you just played.</p>
+      <div class="choices">${['Strongly agree', 'Agree', 'Disagree', 'Strongly disagree'].map((t, k) =>
+        `<button class="choice" data-k="${k}"><span class="key">${'ABCD'[k]}.</span>${t}</button>`).join('')}</div>
+    </div>`;
+  app.querySelectorAll('button.choice').forEach(b => b.onclick = () => ending(b.textContent.slice(2).trim()));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function whichEnding() {
+  const { c, e, v } = S;
+  if (Math.min(c, e, v) >= 65) return 'clil';
+  if (c >= 70 && e < 50) return 'translator';
+  if (e >= 65 && c < 60) return 'risk';
+  if (v < 40) return 'silent';
+  return 'middle';
+}
+
+function ending(vote) {
+  const end = ENDINGS[whichEnding()];
+  $('meterBox').classList.add('hidden');
+  $('weekChip').textContent = 'Your ending';
+  app.innerHTML = `
+    <div class="card">
+      <div class="who">Your ending</div>
+      <div class="ending-name">${end.name}</div>
+      <p class="zh">${end.zh}</p>
+      <div class="final-grid">
+        <div><b style="color:var(--blue)">${S.c}</b><span>Content 學科</span></div>
+        <div><b style="color:var(--good)">${S.e}</b><span>English 英文</span></div>
+        <div><b style="color:var(--maroon)">${S.v}</b><span>Voice 發言</span></div>
+      </div>
+      <p>${end.text}</p>
+      <p class="small">Your survey answer: <b>${vote}</b></p>
+      <div class="talk">
+        <p><b>Tell your partner (in English):</b></p>
+        <p>1. My ending was … because I …</p>
+        <p>2. One choice I would change is … , because …</p>
+        <p>3. In this semester, the person who lost most was …</p>
+      </div>
+      <p class="small" style="margin-top:12px"><b>Your choices</b></p>
+      <ul class="log">${S.log.map(x => `<li>${x.week}, ${x.title}: ${x.letter}. ${x.t}</li>`).join('')}</ul>
+      <button class="btn ghost" id="again">Play again with different choices</button>
+    </div>`;
+  $('again').onclick = () => { Object.assign(S, { c: 40, e: 40, v: 40, i: 0, log: [] }); intro(); };
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+intro();
+</script>
+</body>
+</html>
